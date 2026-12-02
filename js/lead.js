@@ -2,7 +2,7 @@
    Điền mã khi anh Tú tạo xong GA4 / Google Ads. Để trống = không tải mã Google nào. */
 (function () {
   var CFG = {
-    GA4_ID: '',            // ví dụ 'G-XXXXXXX'
+    GA4_ID: 'G-ZG0Q3LSBY7', // GA4 tài sản linhnamhome.com (tạo 02/12/2026)
     ADS_ID: '',            // ví dụ 'AW-123456789'
     ADS_LABEL: {           // nhãn chuyển đổi trong Google Ads
       form: '',
