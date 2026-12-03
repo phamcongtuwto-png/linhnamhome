@@ -114,6 +114,15 @@ details p{margin-top:12px;color:#5B6468;max-width:760px}
 footer{padding:32px 0;font-size:13px;color:#5B6468}
 .ft{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mbar{display:none}
+.thumb{margin:-32px -32px 8px;position:relative;aspect-ratio:16/10;overflow:hidden;background:#E7E0D3}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+.thumb i{position:absolute;left:12px;bottom:12px;font-style:normal;font-size:12px;font-weight:600;background:rgba(31,42,46,.82);color:#fff;padding:4px 10px;border-radius:2px}
+.thumb i.real{background:#3F6B4F}
+.real-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.real-g figure{margin:0;background:#E7E0D3;border-radius:2px;overflow:hidden}
+.real-g img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 100%;display:block}
+.real-g figcaption{font-size:13px;color:#5B6468;padding:10px 12px;background:#fff}
+@media (max-width:820px){.real-g{grid-template-columns:1fr 1fr;gap:10px}.thumb{margin:-24px -24px 8px}}
 @media (max-width:980px){.steps{grid-template-columns:repeat(4,1fr)}}@media (max-width:1180px){nav a.lk{display:none}}nav a{white-space:nowrap}
 @media (max-width:820px){
 .wrap{padding:0 20px}
@@ -172,10 +181,25 @@ th,td{padding:12px 10px;font-size:14px}
 <section id="cong-trinh" class="bt white"><div class="wrap">
 <div class="head"><p class="lbl">Công trình theo tòa nhà</p><h2>Nội thất căn hộ Bluegem, Kepler Land và Lumi Hanoi</h2><p class="muted">Linh Nam đã đo đạc và thi công thực tế tại ba dự án này, nắm sẵn mặt bằng từng mẫu căn và quy định thi công của ban quản lý. Anh chị có thể hẹn xem công trình đang làm ngay trong tòa.</p></div>
 <div class="g3">
-<article class="card"><span class="tag">Đang thi công</span><h3><a href="noi-that-bluegem-tower.html" style="color:inherit">Nội thất căn hộ Bluegem Tower</a></h3><p class="where">Nguyễn Bặc · Tứ Hiệp · Thanh Trì</p><p class="muted">Căn 2–3 phòng ngủ từ 77 đến 177 m². Linh Nam có sẵn thư viện mặt bằng theo mã căn để lên phương án và báo giá nhanh.</p><ul><li>Tủ bếp, tủ áo, giường, kệ tivi theo kích thước thực</li><li>Cải tạo, tháo dỡ đồ bàn giao khi cần</li><li>Hồ sơ đăng ký thi công với ban quản lý</li></ul></article>
-<article class="card"><span class="tag">Đang thi công</span><h3><a href="noi-that-kepler-land.html" style="color:inherit">Nội thất căn hộ Kepler Land HH2</a></h3><p class="where">Vũ Trọng Khánh · Mỗ Lao · Hà Đông</p><p class="muted">Căn 1–3 phòng ngủ mới bàn giao tại tháp đôi Kepler Land. Linh Nam đang hoàn thiện một căn tại tòa HH2, mời anh chị tham quan khi đã có lịch hẹn.</p><ul><li>Bộ concept tham khảo theo mã căn</li><li>Đồ gỗ sản xuất tại xưởng, lắp đặt gọn trong giờ tòa nhà cho phép</li><li>Hoàn thiện rèm, đèn, decor</li></ul></article>
-<article class="card"><span class="tag">Đang triển khai</span><h3><a href="noi-that-lumi-hanoi.html" style="color:inherit">Nội thất căn hộ Lumi Hanoi</a></h3><p class="where">Đại lộ Thăng Long · Tây Mỗ</p><p class="muted">Căn tiêu chuẩn bàn giao hoàn thiện, duplex bàn giao cơ bản, penthouse bàn giao thô. Linh Nam làm trọn phần nội thất còn lại và nâng cấp theo nhu cầu.</p><ul><li>Duplex, penthouse: thiết kế và thi công toàn bộ</li><li>Căn tiêu chuẩn: bổ sung tủ, cải tạo bếp, phòng ngủ</li><li>Phối hợp quy định thi công của ban quản lý</li></ul></article>
+<article class="card"><div class="thumb"><picture><source srcset="img/bluegem-ch08a-khach-bep.webp" type="image/webp"><img src="img/bluegem-ch08a-khach-bep.jpg" loading="lazy" alt="Phối cảnh 3D căn mẫu CH-08A Bluegem Tower"></picture><i>Phối cảnh 3D theo mã căn</i></div><span class="tag">Đang thi công</span><h3><a href="noi-that-bluegem-tower.html" style="color:inherit">Nội thất căn hộ Bluegem Tower</a></h3><p class="where">Nguyễn Bặc · Tứ Hiệp · Thanh Trì</p><p class="muted">Căn 2–3 phòng ngủ từ 77 đến 177 m². Linh Nam có sẵn thư viện mặt bằng theo mã căn để lên phương án và báo giá nhanh.</p><ul><li>Tủ bếp, tủ áo, giường, kệ tivi theo kích thước thực</li><li>Cải tạo, tháo dỡ đồ bàn giao khi cần</li><li>Hồ sơ đăng ký thi công với ban quản lý</li></ul></article>
+<article class="card"><div class="thumb"><picture><source srcset="img/kepler-tc-khao-sat-ky-thuat.webp" type="image/webp"><img src="img/kepler-tc-khao-sat-ky-thuat.jpg" loading="lazy" alt="Đội Linh Nam chốt vị trí đèn và điều hòa tại căn hộ Kepler Land"></picture><i class="real">Ảnh thật tại công trình</i></div><span class="tag">Đang thi công</span><h3><a href="noi-that-kepler-land.html" style="color:inherit">Nội thất căn hộ Kepler Land HH2</a></h3><p class="where">Vũ Trọng Khánh · Mỗ Lao · Hà Đông</p><p class="muted">Căn 1–3 phòng ngủ mới bàn giao tại tháp đôi Kepler Land. Linh Nam đang hoàn thiện một căn tại tòa HH2, mời anh chị tham quan khi đã có lịch hẹn.</p><ul><li>Bộ concept tham khảo theo mã căn</li><li>Đồ gỗ sản xuất tại xưởng, lắp đặt gọn trong giờ tòa nhà cho phép</li><li>Hoàn thiện rèm, đèn, decor</li></ul></article>
+<article class="card"><div class="thumb"><picture><source srcset="img/lumi-phong-khach.webp" type="image/webp"><img src="img/lumi-phong-khach.jpg" loading="lazy" alt="Phương án 3D phòng khách căn hộ Lumi Hanoi"></picture><i>Phương án 3D</i></div><span class="tag">Đang triển khai</span><h3><a href="noi-that-lumi-hanoi.html" style="color:inherit">Nội thất căn hộ Lumi Hanoi</a></h3><p class="where">Đại lộ Thăng Long · Tây Mỗ</p><p class="muted">Căn tiêu chuẩn bàn giao hoàn thiện, duplex bàn giao cơ bản, penthouse bàn giao thô. Linh Nam làm trọn phần nội thất còn lại và nâng cấp theo nhu cầu.</p><ul><li>Duplex, penthouse: thiết kế và thi công toàn bộ</li><li>Căn tiêu chuẩn: bổ sung tủ, cải tạo bếp, phòng ngủ</li><li>Phối hợp quy định thi công của ban quản lý</li></ul></article>
 </div>
+</div></section>
+
+<section id="anh-that" class="bt"><div class="wrap">
+<div class="head"><p class="lbl">Ảnh chụp thật · Không phải phối cảnh</p><h2>Công trình Linh Nam đã bàn giao</h2><p class="muted">Ảnh chụp tại nhà khách sau khi lắp đặt xong, chưa chỉnh sửa bố cục. Đồ gỗ sản xuất tại xưởng Thạch Thất – Quốc Oai. Thông tin gia chủ được giữ kín.</p></div>
+<div class="real-g">
+<figure><picture><source srcset="img/ban-giao-phong-an-tu-kinh.webp" type="image/webp"><img src="img/ban-giao-phong-an-tu-kinh.jpg" loading="lazy" alt="Ảnh chụp thật: phòng ăn, tủ kính đèn hắt, công trình Linh Nam Home đã bàn giao"></picture><figcaption>Phòng ăn, tủ kính đèn hắt</figcaption></figure>
+<figure><picture><source srcset="img/ban-giao-bep-tong-toi.webp" type="image/webp"><img src="img/ban-giao-bep-tong-toi.jpg" loading="lazy" alt="Ảnh chụp thật: bếp tông tối, thiết bị âm tủ, công trình Linh Nam Home đã bàn giao"></picture><figcaption>Bếp tông tối, thiết bị âm tủ</figcaption></figure>
+<figure><picture><source srcset="img/ban-giao-bep-trang-chu-l.webp" type="image/webp"><img src="img/ban-giao-bep-trang-chu-l.jpg" loading="lazy" alt="Ảnh chụp thật: bếp chữ l trắng, giá bát nâng hạ, công trình Linh Nam Home đã bàn giao"></picture><figcaption>Bếp chữ L trắng, giá bát nâng hạ</figcaption></figure>
+<figure><picture><source srcset="img/ban-giao-tu-ruou-tu-lanh.webp" type="image/webp"><img src="img/ban-giao-tu-ruou-tu-lanh.jpg" loading="lazy" alt="Ảnh chụp thật: tủ rượu kính, hốc tủ lạnh, công trình Linh Nam Home đã bàn giao"></picture><figcaption>Tủ rượu kính, hốc tủ lạnh</figcaption></figure>
+<figure><picture><source srcset="img/ban-giao-bep-go-ban-cong.webp" type="image/webp"><img src="img/ban-giao-bep-go-ban-cong.jpg" loading="lazy" alt="Ảnh chụp thật: bếp gỗ sồi sáng cạnh lô gia, công trình Linh Nam Home đã bàn giao"></picture><figcaption>Bếp gỗ sồi sáng cạnh lô gia</figcaption></figure>
+<figure><picture><source srcset="img/ban-giao-bep-go-ban-an.webp" type="image/webp"><img src="img/ban-giao-bep-go-ban-an.jpg" loading="lazy" alt="Ảnh chụp thật: bếp và bàn ăn gỗ sáng, công trình Linh Nam Home đã bàn giao"></picture><figcaption>Bếp và bàn ăn gỗ sáng</figcaption></figure>
+<figure><picture><source srcset="img/ban-giao-bep-go-sang.webp" type="image/webp"><img src="img/ban-giao-bep-go-sang.jpg" loading="lazy" alt="Ảnh chụp thật: tủ bếp trên gỗ vân sồi, công trình Linh Nam Home đã bàn giao"></picture><figcaption>Tủ bếp trên gỗ vân sồi</figcaption></figure>
+<figure><picture><source srcset="img/ban-giao-bep-go-tu-lanh.webp" type="image/webp"><img src="img/ban-giao-bep-go-tu-lanh.jpg" loading="lazy" alt="Ảnh chụp thật: góc bếp, hốc tủ lạnh âm tủ, công trình Linh Nam Home đã bàn giao"></picture><figcaption>Góc bếp, hốc tủ lạnh âm tủ</figcaption></figure>
+</div>
+<p class="note">Muốn xem tận nơi? Linh Nam hẹn lịch tham quan công trình khi chủ nhà đồng ý. <a href="#lien-he">Đặt lịch</a></p>
 </div></section>
 
 <section id="mau-3d" class="bt"><div class="wrap">
