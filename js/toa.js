@@ -41,3 +41,40 @@
       .catch(function () { b.disabled = false; b.textContent = 'Gửi thông tin'; err.textContent = 'Chưa gửi được. Anh/chị nhắn Zalo 058.231.6688 giúp Linh Nam.'; });
   });
 })();
+
+/* Ảnh tự chạy qua các phòng (góp ý marketing 29/12): máy tính rê chuột là chạy, điện thoại tự chạy khi thẻ hiện trên màn hình, chạm để sang ảnh sau. Không chặn xem bằng form. */
+(function () {
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.sl').forEach(function (card) {
+    var pics = card.querySelectorAll('.sl-v picture'), dots = card.querySelectorAll('.sl-d i'), lab = card.querySelector('.sl-r');
+    if (pics.length < 2) return;
+    var i = 0, t = null, seen = false, ticks = 0, auto = false;
+    function show(n) {
+      pics[i].classList.remove('on'); if (dots[i]) dots[i].classList.remove('on');
+      i = (n + pics.length) % pics.length;
+      pics[i].classList.add('on'); if (dots[i]) dots[i].classList.add('on');
+      if (lab) lab.textContent = pics[i].getAttribute('data-r') || '';
+      var im = pics[i].querySelector('img'); if (im && im.loading === 'lazy') im.loading = 'eager';
+      var nx = pics[(i + 1) % pics.length].querySelector('img'); if (nx && nx.loading === 'lazy') nx.loading = 'eager';
+    }
+    function play(ms) { if (t) return; card.classList.add('go'); if (!seen) { seen = true; if (window.LN) LN.track('xem_anh'); } t = setInterval(function () { var nx = pics[(i + 1) % pics.length].querySelector('img'); if (nx && nx.loading === 'lazy') nx.loading = 'eager'; if (nx && !nx.complete) return; show(i + 1); if (auto && ++ticks >= pics.length) { stop(); card.classList.remove('go'); } }, ms); }
+    function stop() { clearInterval(t); t = null; }
+    var v = card.querySelector('.sl-v');
+    if (fine) {
+      v.addEventListener('mouseenter', function () { show(i + 1); play(1500); });
+      v.addEventListener('mouseleave', stop);
+      v.addEventListener('click', function () { show(i + 1); });
+    } else {
+      v.addEventListener('click', function () { stop(); auto = false; show(i + 1); });
+      if (!calm && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { auto = true; play(2600); io.unobserve(card); } }); }, { threshold: 0.6 }); io.observe(card);
+      }
+    }
+  });
+  document.querySelectorAll('.mq').forEach(function (q) { q.addEventListener('click', function () { q.classList.toggle('dung'); }); });
+  var f = document.getElementById('lead');
+  document.querySelectorAll('[data-nhu]').forEach(function (a) {
+    a.addEventListener('click', function () { if (f && f.nhu) f.nhu.value = a.getAttribute('data-nhu'); });
+  });
+})();
