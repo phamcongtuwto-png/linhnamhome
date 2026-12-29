@@ -9,6 +9,8 @@
       call: '',
       zalo: ''
     },
+    META_PIXEL_ID: '',     // Meta Pixel (Facebook/Instagram) – điền khi đã tạo Pixel
+    TIKTOK_PIXEL_ID: '',   // TikTok Pixel – điền khi chạy quảng cáo TikTok
     EXEC: 'https://script.google.com/macros/s/AKfycbywCCuQnIl5flNHtr5lv0stzZ5CP0_cynNDYty245nRk3yXXwwUjOSQBNS_fZlGtufY/exec'
   };
 
@@ -24,6 +26,15 @@
     gtag('js', new Date());
     if (CFG.GA4_ID) gtag('config', CFG.GA4_ID);
     if (CFG.ADS_ID) gtag('config', CFG.ADS_ID);
+  }
+
+  // 1b. Meta Pixel + TikTok Pixel khi đã có mã
+  if (CFG.META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CFG.META_PIXEL_ID); fbq('track', 'PageView');
+  }
+  if (CFG.TIKTOK_PIXEL_ID) {
+    !function (w, d, t) {w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(CFG.TIKTOK_PIXEL_ID);ttq.page();}(window, document, 'ttq');
   }
 
   // 2. Ghi nhớ nguồn khách (gclid, utm) trong 30 ngày
@@ -57,6 +68,11 @@
   function track(kind) {
     try {
       gtag('event', 'ln_' + kind, { page_path: location.pathname, nguon: source() });
+      var fbEv = { form: 'Lead', call: 'Contact', zalo: 'Contact' }[kind];
+      if (window.fbq && fbEv) fbq('track', fbEv, { content_name: (document.body.getAttribute('data-toa') || location.pathname), method: kind });
+      if (window.fbq && kind === 'video') fbq('trackCustom', 'XemVideo', { trang: location.pathname });
+      var ttEv = { form: 'SubmitForm', call: 'Contact', zalo: 'Contact' }[kind];
+      if (window.ttq && ttEv) ttq.track(ttEv, { content_name: (document.body.getAttribute('data-toa') || location.pathname) });
       if (CFG.ADS_ID && CFG.ADS_LABEL[kind]) {
         gtag('event', 'conversion', { send_to: CFG.ADS_ID + '/' + CFG.ADS_LABEL[kind] });
       }
