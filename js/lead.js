@@ -68,10 +68,10 @@
   function track(kind) {
     try {
       gtag('event', 'ln_' + kind, { page_path: location.pathname, nguon: source() });
-      var fbEv = { form: 'Lead', call: 'Contact', zalo: 'Contact' }[kind];
+      var fbEv = { form: 'Lead', call: 'Contact', zalo: 'Contact', messenger: 'Contact' }[kind];
       if (window.fbq && fbEv) fbq('track', fbEv, { content_name: (document.body.getAttribute('data-toa') || location.pathname), method: kind });
       if (window.fbq && kind === 'video') fbq('trackCustom', 'XemVideo', { trang: location.pathname });
-      var ttEv = { form: 'SubmitForm', call: 'Contact', zalo: 'Contact' }[kind];
+      var ttEv = { form: 'SubmitForm', call: 'Contact', zalo: 'Contact', messenger: 'Contact' }[kind];
       if (window.ttq && ttEv) ttq.track(ttEv, { content_name: (document.body.getAttribute('data-toa') || location.pathname) });
       if (CFG.ADS_ID && CFG.ADS_LABEL[kind]) {
         gtag('event', 'conversion', { send_to: CFG.ADS_ID + '/' + CFG.ADS_LABEL[kind] });
@@ -84,6 +84,7 @@
     var h = a.getAttribute('href') || '';
     if (h.indexOf('tel:') === 0) track('call');
     else if (h.indexOf('zalo.me') !== -1) track('zalo');
+    else if (h.indexOf('m.me/') !== -1) track('messenger');
   }, true);
 
   // 4. Gửi form về Google Sheet (Apps Script)
