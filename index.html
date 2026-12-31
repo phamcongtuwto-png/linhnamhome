@@ -378,7 +378,7 @@ h2{font-size:27px}
 </div>
 <form id="lead" class="lead" novalidate aria-label="Đặt lịch khảo sát">
 <p class="lbl" style="color:#7E5F33">Đặt lịch khảo sát</p>
-<div class="f"><label for="ten">Họ và tên <small style="font-weight:400;opacity:.7">(không bắt buộc)</small></label><input id="ten" name="ten" type="text" autocomplete="name" placeholder="Nguyễn Văn An"></div>
+<div class="f"><label for="ten">Họ và tên <small style="font-weight:400;opacity:.7">(bắt buộc)</small></label><input id="ten" name="ten" type="text" autocomplete="name" placeholder="Nguyễn Văn An"></div>
 <div class="f"><label for="sdt">Số điện thoại <small style="font-weight:400;opacity:.7">(bắt buộc)</small></label><input id="sdt" name="sdt" type="tel" autocomplete="tel" placeholder="0912 345 678" aria-describedby="err"></div>
 <div class="f"><label for="can">Tòa nhà và mã căn <small style="font-weight:400;opacity:.7">(không bắt buộc)</small></label><input id="can" name="can" type="text" placeholder="Bluegem Tower – A1505"></div>
 <div class="f"><label for="nhu">Nhu cầu <small style="font-weight:400;opacity:.7">(không bắt buộc)</small></label><select id="nhu" name="nhu"><option>Thiết kế và thi công trọn gói</option><option>Chỉ đồ gỗ (tủ bếp, tủ áo, giường)</option><option>Chỉ thiết kế 3D</option><option>Cải tạo căn hộ</option></select></div>
@@ -400,6 +400,7 @@ h2{font-size:27px}
 (function(){var f=document.getElementById('lead'),err=document.getElementById('err'),b=document.getElementById('gui');
 f.addEventListener('input',function(){err.textContent='';});
 f.addEventListener('submit',function(e){e.preventDefault();var sdt=f.sdt.value.replace(/[\s.]/g,'');
+if(!f.ten.value.trim()){err.textContent='Nhập họ tên để Linh Nam tiện xưng hô khi gọi lại.';f.ten.focus();return;}
 if(!/^(\+?84|0)\d{9,10}$/.test(sdt)){err.textContent='Nhập số điện thoại hợp lệ, ví dụ 0912345678.';f.sdt.focus();return;}
 b.setAttribute('aria-busy','true');b.disabled=true;b.textContent='Đang gửi…';
 LN.sendLead({ten:f.ten.value.trim(),sdt:sdt,can:f.can.value.trim(),nhu:f.nhu.value,nhan_nha:f.nhan.value,ngan_sach:f.ns.value,web:f.web.value}).then(function(){f.innerHTML='<p class="ok">Linh Nam đã nhận thông tin của anh/chị và sẽ gọi lại sớm. Cần gấp: Zalo 058.231.6688.</p>';}).catch(function(){b.removeAttribute('aria-busy');b.disabled=false;b.textContent='Gửi thông tin';err.textContent='Chưa gửi được. Anh/chị nhắn Zalo 058.231.6688 giúp Linh Nam.';});});})();
