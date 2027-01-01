@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="vi"><head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cải tạo căn hộ cũ Trung Hòa – Nhân Chính trọn gói | Linh Nam Home</title>
+<title>Cải tạo căn hộ cũ Trung Hòa – Nhân Chính | Linh Nam Home</title>
 <meta name="description" content="Cải tạo trọn gói căn hộ cũ quanh Trung Hòa – Nhân Chính: điện nước, trần thạch cao, sơn bả, đồ gỗ từ xưởng, điều hòa. Văn phòng ngay phố Hoàng Ngân, khảo sát miễn phí.">
 <link rel="canonical" href="https://linhnamhome.com/cai-tao-can-ho-cu-trung-hoa-nhan-chinh.html">
 <meta name="robots" content="index, follow">
@@ -154,6 +154,8 @@ nav{gap:26px}
 @media (min-width:821px){nav a.lk{display:inline!important}.dd{display:block}.mnav{display:none!important}}
 @media (max-width:820px){.dd{display:none}}
 </style>
+<style>.g2>*{min-width:0}.lead input,.lead select{min-width:0;max-width:100%}.info dd{min-width:0;overflow-wrap:anywhere}</style>
+<style>details.mnav{border:0;padding:0}</style>
 </head>
 <body>
 <header><div class="wrap hd">
@@ -256,13 +258,13 @@ nav{gap:26px}
 </form>
 </div></section>
 </main>
-<footer><div class="wrap ft"><span>Công ty Cổ phần Đầu tư Thương mại và Xây dựng Linh Nam · © 2026 Linh Nam Home · <a href="/bang-gia-noi-that-can-ho.html" style="color:inherit">Bảng giá</a> · <a href="/cam-ket-tien-do-bao-hanh.html" style="color:inherit">Cam kết tiến độ, bảo hành</a> · <a href="/hoi-dap-noi-that-can-ho.html" style="color:inherit">Hỏi đáp</a> · <a href="/bai-viet/" style="color:inherit">Bài viết</a> · <a href="chinh-sach-bao-mat.html" style="color:inherit">Chính sách bảo mật</a></span><span>#LinhNamHome</span></div></footer>
+<footer><div class="wrap ft"><span>Công ty Cổ phần Đầu tư Thương mại và Xây dựng Linh Nam · © 2027 Linh Nam Home · <a href="/bang-gia-noi-that-can-ho.html" style="color:inherit">Bảng giá</a> · <a href="/cam-ket-tien-do-bao-hanh.html" style="color:inherit">Cam kết tiến độ, bảo hành</a> · <a href="/hoi-dap-noi-that-can-ho.html" style="color:inherit">Hỏi đáp</a> · <a href="/bai-viet/" style="color:inherit">Bài viết</a> · <a href="chinh-sach-bao-mat.html" style="color:inherit">Chính sách bảo mật</a></span><span>#LinhNamHome</span></div></footer>
 <div class="mbar"><a class="btn btn-d" href="https://zalo.me/0582316688" target="_blank" rel="noopener">Nhắn Zalo</a><a class="btn btn-o" href="tel:+84582316688">Gọi ngay</a></div>
 <script src="js/lead.js"></script>
 <script>
 (function(){var f=document.getElementById('lead'),err=document.getElementById('err'),b=document.getElementById('gui');
 f.addEventListener('input',function(){err.textContent='';});
-f.addEventListener('submit',function(e){e.preventDefault();var sdt=f.sdt.value.replace(/[\s.]/g,'');
+f.addEventListener('submit',function(e){e.preventDefault();var sdt=f.sdt.value.replace(/[\s.\-]/g,'');
 if(!/^(\+?84|0)\d{9,10}$/.test(sdt)){err.textContent='Nhập số điện thoại hợp lệ, ví dụ 0912345678.';f.sdt.focus();return;}
 b.setAttribute('aria-busy','true');b.disabled=true;b.textContent='Đang gửi…';
 LN.sendLead({ten:f.ten.value.trim(),sdt:sdt,can:f.can.value.trim(),nhu:f.nhu.value,nhan_nha:f.nhan.value,ngan_sach:f.ns.value,web:f.web.value}).then(function(){f.innerHTML='<p class="ok">Linh Nam đã nhận thông tin của anh/chị và sẽ gọi lại sớm. Cần gấp: Zalo 058.231.6688.</p>';}).catch(function(){b.removeAttribute('aria-busy');b.disabled=false;b.textContent='Gửi thông tin';err.textContent='Chưa gửi được. Anh/chị nhắn Zalo 058.231.6688 giúp Linh Nam.';});});})();
