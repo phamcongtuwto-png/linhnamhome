@@ -49,3 +49,9 @@ body .card .k{text-transform:none!important;letter-spacing:0!important;font-size
 body h1{font-weight:400!important}.hero2 h1{font-size:clamp(34px,4.2vw,56px)!important;letter-spacing:0!important}.hero2 .lede{color:#D5DADB}
 .ts-ve-linh-nam .band{padding:clamp(40px,4vw,64px) 0 0}.stats2,.collage figure,.sp-img{box-shadow:none!important}.stats2 b{font-family:Prata,Georgia,serif;font-weight:400;color:#7E5F33}
 .trio figure{background:none}.ts-w{max-width:1200px;padding-inline:40px}@media(max-width:820px){.ts-w{padding-inline:20px}.ts-n .mnav-p{padding-inline:20px}}.ts-bv .ts-w{padding-inline:20px}.ts-bv .ts-h .ts-w,.ts-bv .ts-f .ts-w{max-width:1160px}
+
+/* Logo nằm giữa đáy ảnh: khi khung cắt ảnh thì giữ phần đáy, không cắt mất logo */
+picture img{object-position:50% 100%}
+.hero figure{margin:0}.hero figure figcaption{font-size:14px;line-height:1.5;color:#C5CCCE;padding-top:12px}
+/* Nhãn ảnh dồn lên góc trên trái để không đè logo ở giữa đáy */
+.sl-v .tag,.tag{top:10px;left:10px;bottom:auto}.sl-v .sl-r{top:40px;left:10px;right:auto}
