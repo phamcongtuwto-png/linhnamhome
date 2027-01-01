@@ -55,3 +55,6 @@ picture img{object-position:50% 100%}
 .hero figure{margin:0}.hero figure figcaption{font-size:14px;line-height:1.5;color:#C5CCCE;padding-top:12px}
 /* Nhãn ảnh dồn lên góc trên trái để không đè logo ở giữa đáy */
 .sl-v .tag,.tag{top:10px;left:10px;bottom:auto}.sl-v .sl-r{top:40px;left:10px;right:auto}
+.sp-img img[src*="khao-sat-ky-thuat"]{aspect-ratio:4/3!important;height:auto!important;min-height:0!important}
+.collage figcaption{color:#1F2A2E!important}
+.sl-v .sl-d{top:0;bottom:auto;padding:4px 10px 0}.sl-v .sl-d i{flex:1;width:auto}.sl-v .ply{top:10px;bottom:auto}.sl-v .tag{max-width:calc(100% - 84px)}.sl-v img{transform-origin:50% 100%}
