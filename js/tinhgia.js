@@ -14,7 +14,7 @@
   var GOI = [
     { ten: 'Ở ngay / cho thuê', w: 'Dọn vào ở hoặc cho thuê nhanh', li: ['Đồ gỗ bề mặt melamine An Cường', 'Tủ giày thấp, kệ tivi, giường thường', 'Tủ bếp melamine, giá xoong, thùng rác', 'Sofa nỉ, bàn ăn 4 ghế'] },
     { ten: 'Tiêu chuẩn', w: 'Gia đình ở lâu dài', pop: true, li: ['Tủ giày kịch trần, vách ốp sau tivi, sofa', 'Giường hộc kéo, vách nan đầu giường', 'Tủ áo phòng chính và tủ bếp cánh Laminate/Acrylic', 'Giá bát đĩa nâng hạ, LED trong tủ'] },
-    { ten: 'Nâng cấp', w: 'Đồng bộ toàn căn. Đây là gói Trọn căn trên bảng giá', li: ['Toàn bộ cánh Laminate/Acrylic An Cường', 'Ốp tường đầu giường, bàn trang điểm, gương', 'Tủ trang trí kịch trần, LED hắt nhiều hơn', 'Sofa loại cao cấp'] }
+    { ten: 'Trọn căn', gia: true, w: 'Đồng bộ toàn căn, một đội theo từ bản vẽ đến bàn giao', li: ['Toàn bộ cánh Laminate/Acrylic An Cường', 'Ốp tường đầu giường, bàn trang điểm, gương', 'Tủ trang trí kịch trần, LED hắt nhiều hơn', 'Sofa loại cao cấp'] }
   ];
   var ALL = { ST: [25, 45], '1PN': [34, 60], '2PN': [50, 95], '3PN': [70, 150], '4PN': [110, 190] };
   var TOA = [
@@ -35,7 +35,7 @@
       note: 'Anh chị ghi tên tòa ở ô mã căn để Linh Nam đối chiếu phụ lục bàn giao.' }
   ];
   var TEN_LOAI = { ST: 'Studio', '1PN': '1 phòng ngủ', '2PN': '2 phòng ngủ', '3PN': '3 phòng ngủ', '4PN': '4 phòng ngủ', DUP: 'Duplex, penthouse' };
-  var S = { toa: TOA[0], khoi: 'S', loai: '2PN', dt: 62, goi: 1, on: {}, touched: {} };
+  var S = { toa: TOA[0], khoi: 'S', loai: '2PN', dt: 62, goi: 2, on: {}, touched: {} };
   var $ = function (id) { return document.getElementById(id); };
   var daDem = false;
   function dem() { if (!daDem && window.LN) { daDem = true; LN.track('tinh_gia'); } }
@@ -57,9 +57,10 @@
     var g = G[loai]; var i = Math.round(dt) - g.lo; i = Math.max(0, Math.min(g.rows.length - 1, i)); return g.rows[i];
   }
   function tong(goi) {
-    var r = row(S.loai, S.dt)[goi], s = 0;
-    HM.forEach(function (h) { if (S.on[h.id]) s += r[h.k]; }); return s;
+    var r = row(S.loai, S.dt)[goi], s = 0, tran = tranMacDinh();
+    HM.forEach(function (h) { if (h.id !== 'tran' || tran) s += r[h.k]; }); return s;
   }
+  function coGia(goi) { return !!GOI[goi].gia && S.loai !== 'DUP'; }
   function khoang(t) {
     var st = t >= 60 ? 5 : 1;
     return [Math.floor(t * 0.97 / st) * st, Math.ceil(t * 1.12 / st) * st];
@@ -111,7 +112,7 @@
     var c = $('goi'); c.innerHTML = '';
     GOI.forEach(function (g, i) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'gc'; b.setAttribute('aria-pressed', i === S.goi ? 'true' : 'false');
-      var p = S.loai === 'DUP' ? 'Báo giá riêng' : fmt(khoang(tong(i)));
+      var p = S.loai === 'DUP' ? 'Báo giá riêng' : (g.gia ? fmt(khoang(tong(i))) : 'Báo giá sau khảo sát');
       b.innerHTML = (g.pop ? '<span class="pop">Nhiều nhà chọn</span>' : '') + '<b>' + g.ten + '</b><span class="p">' + p + '</span><span class="w">' + g.w + '</span><ul>' +
         g.li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
       b.addEventListener('click', function () { dem(); S.goi = i; veTatCa(); });
@@ -131,7 +132,7 @@
   }
   function veHm() {
     var c = $('hm'); c.innerHTML = '';
-    var r = S.loai === 'DUP' ? null : row(S.loai, S.dt)[S.goi];
+    var r = null;
     HM.forEach(function (h) {
       var l = document.createElement('label'); if (!S.on[h.id]) l.className = 'off';
       l.innerHTML = '<input type="checkbox"' + (S.on[h.id] ? ' checked' : '') + (h.khoa ? ' disabled' : '') + '><span class="t">' + h.ten + '<small>' + moTa(h) + '</small></span><span class="v">' + (r ? tr(r[h.k]) : '') + '</span>';
@@ -145,22 +146,25 @@
     var tenToa = S.toa.ten + (S.toa.khoi ? ' · ' + (S.khoi === 'S' ? 'Signature' : 'Prestige, Elite') : '');
     $('rSum').textContent = tenToa + ' · ' + TEN_LOAI[S.loai] + (dup ? '' : ' ' + String(S.dt).replace('.', ',') + ' m²') + ' · gói ' + g.ten;
     var list = $('rList'); list.innerHTML = '';
-    if (dup) {
-      $('rBig').textContent = 'Báo giá riêng'; $('mPrice').textContent = 'Báo giá riêng';
-      $('rNote').textContent = 'Căn duplex, penthouse thuộc gói Thiết kế riêng. Nhắn mã căn để Linh Nam gửi mặt bằng và hẹn khảo sát.';
-      S.kq = ''; veRecap(tenToa, ''); return;
-    }
-    var t = tong(S.goi), k = khoang(t), r = row(S.loai, S.dt)[S.goi];
-    $('rBig').innerHTML = k[0] + '–' + k[1] + ' <span>triệu</span>'; $('mPrice').textContent = fmt(k);
-    HM.forEach(function (h) { if (S.on[h.id]) { var li = document.createElement('li'); li.innerHTML = '<span>' + h.ten + '</span><span>' + tr(r[h.k]) + '</span>'; list.appendChild(li); } });
+    HM.forEach(function (h) { if (S.on[h.id]) { var li = document.createElement('li'); li.innerHTML = '<span>' + h.ten + '</span><span>✓</span>'; list.appendChild(li); } });
     var tk = Math.round(S.dt * 0.25 * 10) / 10;
-    $('rNote').innerHTML = 'Thiết kế 3D và bản vẽ: 250.000đ/m², khoảng ' + tr(tk) + ', trừ 100% vào hợp đồng thi công nếu ký trong 30 ngày. ' +
-      'Chưa gồm đèn âm trần, điều hòa, thiết bị bếp, đá bếp, nệm. Giá theo bảng giá 01/2027, con số đúng căn có sau khi đo.';
     var cus = $('rCus'), bo = [];
     if (S.toa.tuao && !S.on.tuao) bo.push('giữ tủ áo');
     if (S.toa.bep && !S.on.bep) bo.push('giữ tủ bếp');
-    if (bo.length) { cus.style.display = 'block'; cus.textContent = 'Anh chị ' + bo.join(' và ') + ' có sẵn. Linh Nam chọn màu các món mới cho hợp với phần giữ lại.'; } else cus.style.display = 'none';
-    S.kq = fmt(k); veRecap(tenToa, S.kq);
+    if (!coGia(S.goi)) {
+      $('rBig').textContent = dup ? 'Báo giá riêng' : 'Báo giá sau khảo sát'; $('mPrice').textContent = $('rBig').textContent;
+      $('rNote').textContent = dup ? 'Căn duplex, penthouse thuộc gói Thiết kế riêng. Nhắn mã căn để Linh Nam gửi mặt bằng và hẹn khảo sát.'
+        : 'Gói ' + g.ten + ' phụ thuộc nhiều vào phần chủ đầu tư đã bàn giao, nên Linh Nam báo giá theo từng căn sau buổi khảo sát miễn phí, tách rõ từng món.';
+      S.kq = '';
+    } else {
+      var k = khoang(tong(S.goi));
+      $('rBig').innerHTML = k[0] + '–' + k[1] + ' <span>triệu</span>'; $('mPrice').textContent = fmt(k);
+      $('rNote').textContent = 'Giá gói Trọn căn đã gồm toàn bộ hạng mục trên' + (tranMacDinh() ? ', có trần thạch cao cho căn bàn giao trần thô' : '') + '. Thiết kế 3D và bản vẽ 250.000đ/m², khoảng ' + tr(tk) +
+        ', trừ 100% vào hợp đồng thi công nếu ký trong 30 ngày. Chưa gồm đèn âm trần, điều hòa, thiết bị bếp, đá bếp, nệm. Con số đúng căn có sau khi đo.';
+      S.kq = fmt(k);
+    }
+    if (bo.length) { cus.style.display = 'block'; cus.textContent = 'Anh chị muốn ' + bo.join(' và ') + ' có sẵn. Linh Nam trừ phần này trong báo giá chi tiết và chọn màu các món mới cho hợp.'; } else cus.style.display = 'none';
+    veRecap(tenToa, S.kq);
   }
   function veRecap(tenToa, kq) {
     var hm = HM.filter(function (h) { return S.on[h.id]; }).map(function (h) { return h.ten; });
@@ -210,7 +214,7 @@
     if (!/^(\+?84|0)\d{9,10}$/.test(sdt)) { err.textContent = 'Nhập số điện thoại hợp lệ, ví dụ 0912345678.'; f.sdt.focus(); return; }
     b.disabled = true; b.textContent = 'Đang gửi…';
     var can = f.can.value.trim();
-    LN.sendLead({ ten: f.ten.value.trim(), sdt: sdt, can: S.toa.ten + (can ? ' – ' + can : ''), nhu: S.tomTat, nhan_nha: f.nhan.value, ngan_sach: S.kq || 'Báo giá riêng', dien_tich: S.loai === 'DUP' ? '' : S.dt, web: f.web.value })
+    LN.sendLead({ ten: f.ten.value.trim(), sdt: sdt, can: S.toa.ten + (can ? ' – ' + can : ''), nhu: S.tomTat, nhan_nha: f.nhan.value, ngan_sach: S.kq || 'Báo giá sau khảo sát', dien_tich: S.loai === 'DUP' ? '' : S.dt, web: f.web.value })
       .then(function () { f.innerHTML = '<p class="ok">Linh Nam đã nhận thông tin của anh/chị và sẽ gọi lại sớm để gửi báo giá chi tiết. Cần gấp: Zalo 058.231.6688.</p>'; })
       .catch(function () { b.disabled = false; b.textContent = 'Gửi, nhận báo giá chi tiết'; err.textContent = 'Chưa gửi được. Anh/chị nhắn Zalo 058.231.6688 giúp Linh Nam.'; });
   });
