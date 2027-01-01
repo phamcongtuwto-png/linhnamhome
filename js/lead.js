@@ -1,5 +1,5 @@
 /* Linh Nam Home – đo nguồn khách và gửi form về Google Sheet.
-   Điền mã khi anh Tú tạo xong GA4 / Google Ads. Để trống = không tải mã Google nào. */
+   Điền mã khi tạo xong GA4 / Google Ads. Để trống = không tải mã Google nào. */
 (function () {
   var CFG = {
     GA4_ID: 'G-ZG0Q3LSBY7', // GA4 tài sản linhnamhome.com (tạo 02/12/2026)
