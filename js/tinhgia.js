@@ -170,7 +170,9 @@
   }
   function veRecap(tenToa, kq) {
     var hm = HM.filter(function (h) { return S.on[h.id]; }).map(function (h) { return h.ten; });
-    S.tomTat = 'Tính chi phí | ' + tenToa + ' | ' + TEN_LOAI[S.loai] + (S.loai === 'DUP' ? '' : ' ' + S.dt + ' m²') + ' | Gói ' + GOI[S.goi].ten + ' | Hạng mục: ' + hm.join(', ') + (kq ? ' | Khoảng ' + kq : '');
+    // Tóm tắt ngắn: sổ LEAD chỉ giữ khoảng 200 ký tự đầu, nên giá và hạng mục bỏ ra đứng trước.
+    var boHm = HM.filter(function (h) { return !S.on[h.id]; }).map(function (h) { return h.ten; });
+    S.tomTat = 'Tính chi phí | ' + tenToa + ' | ' + S.loai + (S.loai === 'DUP' ? '' : ' ' + S.dt + ' m²') + ' | ' + GOI[S.goi].ten + (kq ? ' ' + kq : '') + ' | ' + (boHm.length ? 'Không làm: ' + boHm.join(', ') : 'Đủ hạng mục');
     $('recap').textContent = 'Anh chị đang xem: ' + tenToa + ', ' + TEN_LOAI[S.loai] + (S.loai === 'DUP' ? '' : ' ' + String(S.dt).replace('.', ',') + ' m²') + ', gói ' + GOI[S.goi].ten + (kq ? ', khoảng ' + kq : '') + '.';
     var z = $('zaloBtn'); if (z) z.href = 'https://zalo.me/0582316688';
   }
