@@ -152,7 +152,7 @@
     if (S.toa.bep && !S.on.bep) bo.push('giữ tủ bếp');
     S.kq = giaGoi(g); $('rBig').textContent = S.kq; $('mPrice').textContent = g.ten;
     $('rNote').textContent = S.goi === 0 ? 'Gói gồm thiết kế 3D, bản vẽ, vận chuyển, lắp đặt và vệ sinh bàn giao. Mục ghi dòng riêng được cộng thêm khi anh chị cần. Con số đúng căn có sau khi đo, tách từng hạng mục trước khi ký.'
-      : S.goi === 1 ? 'Nhắn mã căn để Linh Nam gửi mặt bằng và hẹn khảo sát. Phạm vi và giá chốt sau khảo sát, tách từng hạng mục.'
+      : S.goi === 1 ? 'Nhắn mã căn để Linh Nam gửi mặt bằng tham khảo trong 2 ngày và hẹn khảo sát. Phạm vi và giá chốt sau khảo sát, tách từng hạng mục.'
       : 'Gói dành cho khách cũ của Linh Nam và cư dân Lumi Hanoi, Kepler Land, Hanoi Melody. Thiết kế 3D tính riêng 250.000đ/m², chưa VAT.';
     if (bo.length) { cus.style.display = 'block'; cus.textContent = 'Anh chị muốn ' + bo.join(' và ') + ' có sẵn. Linh Nam trừ phần này trong báo giá chi tiết và chọn màu các món mới cho hợp.'; } else cus.style.display = 'none';
     veRecap(tenToa, S.kq);
