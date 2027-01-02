@@ -31,6 +31,8 @@
       note: 'Chủ đầu tư bàn giao tủ bếp nhập khẩu, điều hòa âm trần, kính Low-E. Sàn, trần, đèn đối chiếu phụ lục.' },
     { id: 'orient-pearl', ten: 'Lumière Orient Pearl', khu: 'Ocean Park 1', loai: { ST: [28, 35], '1PN': [39, 53], '2PN': [59, 77], '3PN': [92, 103] }, bep: 1, tran: -1,
       note: 'Theo tin môi giới: bàn giao bếp, trần, đèn cơ bản, điều hòa âm trần, sàn gỗ.' },
+    { id: 'long-bien-central', ten: 'Long Biên Central', khu: 'Long Biên', loai: { '1PN': [50, 57], '2PN': [76, 80], '3PN': [100, 107], '4PN': [155, 165] }, bep: 1, tran: 0,
+      note: 'Theo tin môi giới: bàn giao sàn gỗ nhập, bếp Bosch, thiết bị vệ sinh Grohe, rèm tự động phòng khách. Trần, đèn đối chiếu phụ lục từng căn.' },
     { id: 'khac', ten: 'Tòa khác', khu: 'Hà Nội', loai: { ST: [30, 35], '1PN': [40, 50], '2PN': [55, 75], '3PN': [80, 110], '4PN': [120, 150] }, tran: 0, duplex: 1,
       note: 'Anh chị ghi tên tòa ở ô mã căn để Linh Nam đối chiếu phụ lục bàn giao.' }
   ];
